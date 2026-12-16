@@ -26,7 +26,10 @@ jobs:
   test:
     if: ${{ !github.event.pull_request.draft }}
     name: Pint, PHPStan and the suite
-    runs-on: ubuntu-latest
+    # Self-hosted runners cost no Actions minutes. RUNS_ON, a repository or organisation variable holding a JSON
+    # array of labels, opts this job on to them; left unset, the job stays on GitHub's runners, so the required
+    # check reports either way. A pull request from a fork always stays on GitHub's runners.
+    runs-on: ${{ (vars.RUNS_ON != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON(vars.RUNS_ON) || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
