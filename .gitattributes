@@ -9,3 +9,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+# The repository records what was resolved and tested; a new site still resolves for itself,
+# because create-project installs from a lock the dist carries.
+composer.lock export-ignore
